@@ -1,86 +1,363 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>珈琲と洋菓子の店 SUNABACO珈琲店</title>
-    <style>
-        body {
-            font-family: "Yu Gothic", sans-serif;
-            margin: 0;
-            background: #f8f5f0;
-            color: #333;
-        }
-        header {
-            background: #5a4632;
-            color: #fff;
-            padding: 40px 20px;
-            text-align: center;
-        }
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 20px 30px;
-            border-radius: 8px;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            border-left: 6px solid #5a4632;
-            padding-left: 10px;
-            margin-top: 40px;
-        }
-        img {
-            max-width: 100%;
-            border-radius: 6px;
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #eae7e2;
-            margin-top: 40px;
-            color: #555;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>SUNABACAFE | 熊本県天草市ポルトのレトロ喫茶</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SUNABACAFEは熊本県天草市ポルトにある、レトロな雰囲気の喫茶店です。オリジナルコーヒー、クリームメロンソーダ、ショートケーキをお楽しみいただけます。">
+  <style>
+    :root {
+      --brown-main: #4b3525;
+      --brown-sub: #6e4c30;
+      --bg: #f6f1e7;
+      --accent: #d1a060;
+      --text-main: #2f241a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "游ゴシック体", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    header {
+      background: radial-gradient(circle at top, #81604a 0, #3a2618 60%, #24140c 100%);
+      color: #fff;
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+
+    header .logo {
+      letter-spacing: 0.25em;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin: 0 0 8px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      font-size: 0.9rem;
+      color: #7a6b60;
+    }
+
+    .flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .flex > * {
+      flex: 1 1 260px;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f5e3c9;
+      margin-bottom: 6px;
+    }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .menu-list li {
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #e3d5c6;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f5e3c9;
+      color: var(--brown-main);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      margin-left: 6px;
+    }
+
+    .section-title-small {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: #7a6b60;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .access-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .access-table th,
+    .access-table td {
+      padding: 6px 4px;
+      vertical-align: top;
+    }
+
+    .access-table th {
+      width: 82px;
+      color: #7a6b60;
+      font-weight: normal;
+    }
+
+    .access-table td {
+      color: #2f241a;
+    }
+
+    .notice {
+      font-size: 0.85rem;
+      color: #7a6b60;
+      margin-top: 4px;
+    }
+
+    .message-box {
+      border-left: 4px solid var(--brown-sub);
+      padding-left: 10px;
+      margin-top: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #d9cabc;
+      background: #fbf7f1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      background: #e9dfd1;
+      color: #5b4a3d;
+    }
+
+    a {
+      color: var(--brown-sub);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 28px 16px 22px;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      .wrapper {
+        padding: 18px 12px 26px;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
 </head>
 <body>
 
 <header>
-    <h1>SUNABACO珈琲店</h1>
-    <p>1968年創業。変わらない味と落ち着く時間を。</p>
+  <div class="tagline">COFFEE &amp; SWEETS</div>
+  <div class="logo">SUNABACAFE</div>
+  <h1>スナバカフェ</h1>
+  <p>熊本県天草市ポルトの、レトロな喫茶店。</p>
 </header>
 
-<div class="container">
+<main class="wrapper">
 
+  <!-- お店について -->
+  <section class="card">
     <h2>お店について</h2>
-    <p>
-        SUNABACO珈琲店は、昭和から続く街の喫茶店です。  
-        サイフォンで淹れる香り高いコーヒーと、昔ながらの自家製ケーキが自慢です。
+    <p class="lead">
+      SUNABACAFE（スナバカフェ）は、熊本県天草市ポルトにある、どこか懐かしい雰囲気の喫茶店です。
+      オリジナルブレンドコーヒーと、昔ながらのクリームメロンソーダ、素朴なショートケーキをご用意しています。
     </p>
-    <img src="sample.jpg" alt="店内の写真">
+    <p class="sub">
+      常連さんがほっと一息つける場所でありつつ、はじめての方でも入りやすい、街の「ちょっと特別な日常」を目指しています。
+    </p>
+  </section>
 
+  <!-- メニュー -->
+  <section class="card">
     <h2>おすすめメニュー</h2>
-    <ul>
-        <li>ブレンドコーヒー（サイフォン） 480円</li>
-        <li>昔ながらのナポリタン 780円</li>
-        <li>自家製プリン 420円</li>
-        <li>厚焼きトーストセット 600円</li>
-    </ul>
-
-    <h2>営業時間</h2>
-    <p>平日　8:00〜18:00<br>土日　9:00〜17:00<br>定休日：水曜日</p>
-
-    <h2>アクセス</h2>
-    <p>
-        〒xxxx-xxxx<br>
-        大阪府○○市○○町1-2-3<br>
-        JR○○駅から徒歩5分
+    <div class="flex">
+      <div>
+        <div class="section-title-small">COFFEE</div>
+        <ul class="menu-list">
+          <li>
+            <span>オリジナルブレンドコーヒー<span class="badge">SUNABAブレンド</span></span>
+            <span>¥480</span>
+          </li>
+          <li>
+            <span>深煎りアイスコーヒー</span>
+            <span>¥520</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-title-small">DRINK</div>
+        <ul class="menu-list">
+          <li>
+            <span>クリームメロンソーダ<span class="badge">人気</span></span>
+            <span>¥600</span>
+          </li>
+          <li>
+            <span>ミルクティー（ホット／アイス）</span>
+            <span>¥520</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-title-small">SWEETS</div>
+        <ul class="menu-list">
+          <li>
+            <span>いちごのショートケーキ<span class="badge">数量限定</span></span>
+            <span>¥580</span>
+          </li>
+          <li>
+            <span>レトロプリン</span>
+            <span>¥450</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="notice">
+      ※メニューと価格は一例です。季節や仕入れ状況により変更になる場合がございます。
     </p>
-    <img src="sample-map.jpg" alt="地図">
+  </section>
 
-</div>
+  <!-- 営業時間・アクセス -->
+  <section class="card">
+    <h2>営業時間・アクセス</h2>
+    <table class="access-table">
+      <tr>
+        <th>住所</th>
+        <td>熊本県天草市ポルト</td>
+      </tr>
+      <tr>
+        <th>営業時間</th>
+        <td>10:00 ～ 18:00</td>
+      </tr>
+      <tr>
+        <th>定休日</th>
+        <td>月曜日</td>
+      </tr>
+      <tr>
+        <th>席数</th>
+        <td>カウンター席・テーブル席あり（お一人様も歓迎です）</td>
+      </tr>
+    </table>
+    <p class="notice">
+      ※混雑状況や貸切などにより、営業時間が変更になる場合がございます。最新の情報は店頭にてご確認ください。
+    </p>
+    <!-- Googleマップを埋め込みたい場合は、ここにiframeを貼る -->
+    <!--
+    <div style="margin-top:10px;">
+      <iframe src="ここにGoogleマップの埋め込みURL"
+              width="100%" height="260" style="border:0;" allowfullscreen=""
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    -->
+  </section>
+
+  <!-- はじめての方へ / 常連さんへ -->
+  <section class="card">
+    <h2>はじめての方へ・いつもの皆さまへ</h2>
+    <div class="flex">
+      <div class="message-box">
+        <div class="section-title-small">FOR FIRST VISITORS</div>
+        <p>
+          はじめての方には、飲みやすい「オリジナルブレンドコーヒー」と、お店の雰囲気が一度で伝わる「クリームメロンソーダ」がおすすめです。
+          お一人さまでも、友人とのおしゃべりにも、どうぞ気軽にお立ち寄りください。
+        </p>
+      </div>
+      <div class="message-box">
+        <div class="section-title-small">FOR REGULARS</div>
+        <p>
+          いつもご来店いただいている皆さまへ。変わらない味と、ちょっとした季節の変化を感じていただけるよう、今日も一杯ずつ丁寧にお淹れしています。
+        </p>
+      </div>
+    </div>
+    <div class="pill-row">
+      <div class="pill">レトロな雰囲気が好き</div>
+      <div class="pill">静かに本を読みたい</div>
+      <div class="pill">天草観光のひと休みに</div>
+      <div class="pill">写真を撮りたくなる喫茶</div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-    © 2024 ○○珈琲店
+  © SUNABACAFE / 熊本県天草市ポルト
 </footer>
 
 </body>
